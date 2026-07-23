@@ -1,0 +1,27 @@
+- shell: curl -k 'https://ipam.example.com.br/api/removeHost.php?apiapp={{api}}&apitoken={{token}}&host={{hostname}}.example.local'
+  args:
+    warn: false
+  register: ip
+
+- shell: curl -k 'https://ipam.example.com.br/api/removeHost.php?apiapp={{api}}&apitoken={{token}}&host={{hostname}}b.example.local'
+  args:
+    warn: false
+  register: ipb
+
+- shell: curl -k 'https://ipam.example.com.br/api/removeHost.php?apiapp={{api}}&apitoken={{token}}&host={{hostname}}c.example.local'
+  args:
+    warn: false
+  register: ipc
+
+- shell: curl -k 'https://ipam.example.com.br/api/removeHost.php?apiapp={{api}}&apitoken={{token}}&host={{hostname}}d.example.local'
+  args:
+    warn: false
+  register: ipd
+
+- debug: var=ip.stdout_lines
+
+- debug: var=ipb.stdout_lines
+
+- debug: var=ipc.stdout_lines
+
+- debug: var=ipd.stdout_lines

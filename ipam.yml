@@ -1,0 +1,18 @@
+- hosts: server1.example.local
+  gather_facts: false
+
+  tasks:
+
+  - name: Excluindo a reserva
+    include_role:
+      name: delete
+    when: delete == "SIM"
+
+  - name: Reservando o IP
+    include_role:
+      name: ipam
+    when: delete == "NAO"
+
+  - name: Enviado e-mail para Telecom
+    include_role:
+      name: email

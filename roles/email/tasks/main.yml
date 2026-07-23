@@ -1,0 +1,7 @@
+- mail:
+    host: relay-prd.example.local
+    port: 587
+    from: "{{tower_user_name}}@example.com.br"
+    to: "ld-equipetelecom@example.com.br"
+    subject: Reserva de IP 
+    body: O ip {{ ip.stdout }} acabou de ser reservardo pelo usuário {{ tower_user_name }}.

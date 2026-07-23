@@ -1,0 +1,7 @@
+- shell: curl -k 'https://ipam.example.com.br/api/getFreeIP.php?apiapp={{api}}&apitoken={{token}}&subnetId={{vlan}}&host={{hostname}}.example.local&user={{tower_user_name}}'
+  args:
+    warn: false
+  register: ip
+
+- name: Seu ip é
+  debug: var=ip.stdout
